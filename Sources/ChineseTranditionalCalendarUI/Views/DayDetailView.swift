@@ -17,6 +17,7 @@ public struct DayDetailView: View {
 
     @Environment(\.calendarTheme) private var theme
     @Environment(\.calendarLanguage) private var language
+    @Environment(\.locale) private var locale
 
     public init(
         calendarDate: CalendarDate,
@@ -72,7 +73,7 @@ public struct DayDetailView: View {
     private var dateHeader: some View {
         VStack(spacing: 4) {
             // Gregorian date
-            Text(calendarDate.date, format: .dateTime.day().month(.wide).year())
+            Text(calendarDate.gregorianDateText(in: language, locale: locale))
                 .font(.title2)
                 .bold()
 
@@ -83,14 +84,14 @@ public struct DayDetailView: View {
 
             // Zodiac
             if let zodiac = calendarDate.zodiac {
-                Text(language.string("%1$@ %2$@年", zodiac.emoji, zodiac.localizedName(in: language)))
+                Text(language.zodiacYearText(zodiac))
                     .font(.subheadline)
                     .foregroundStyle(theme.secondaryTextColor)
             }
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(language.string("Date")): \(calendarDate.date.formatted(date: .long, time: .omitted)), \(calendarDate.chineseYearMonthDate(in: language))")
+        .accessibilityLabel("\(language.string("Date")): \(calendarDate.gregorianDateText(in: language, locale: locale)), \(calendarDate.chineseYearMonthDate(in: language))")
     }
 
     // MARK: - Shichen Section
@@ -113,7 +114,7 @@ public struct DayDetailView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    if let hourRange = shichen.dizhi.formattedHourRange {
+                    if let hourRange = shichen.dizhi.hourRangeText(in: language, locale: locale) {
                         Text(hourRange)
                             .font(.caption)
                     }

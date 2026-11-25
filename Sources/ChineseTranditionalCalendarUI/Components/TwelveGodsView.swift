@@ -23,9 +23,15 @@ public struct TwelveGodsView: View {
                     .font(.subheadline)
                     .fontWeight(.semibold)
 
-                HStack(spacing: 12) {
+                // Chinese names are one character and sit beside the advice;
+                // other names ("Establecimiento") need a line of their own.
+                let layout = language.isChinese
+                    ? AnyLayout(HStackLayout(spacing: 12))
+                    : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+
+                layout {
                     // God name
-                    VStack(spacing: 4) {
+                    VStack(alignment: language.isChinese ? .center : .leading, spacing: 4) {
                         Text(god.localizedName(in: language))
                             .font(.title2)
                             .fontWeight(.bold)
@@ -33,7 +39,7 @@ public struct TwelveGodsView: View {
                             .font(.caption)
                             .foregroundStyle(auspiciousColor(for: god))
                     }
-                    .frame(width: 60)
+                    .frame(width: language.isChinese ? 60 : nil)
 
                     VStack(alignment: .leading, spacing: 6) {
                         // Meaning

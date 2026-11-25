@@ -50,7 +50,7 @@ public struct ChineseCalendarView: View {
                     calendarDate: selected,
                     configuration: configuration
                 )
-                .navigationTitle(selected.chineseYearMonthDate(in: language))
+                .navigationTitle(selected.detailTitle(in: language))
                 #if os(iOS) || os(visionOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif

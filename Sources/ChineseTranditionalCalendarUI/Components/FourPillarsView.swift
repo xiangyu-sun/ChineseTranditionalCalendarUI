@@ -31,7 +31,7 @@ public struct FourPillarsView: View {
             .frame(maxWidth: .infinity)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityText)
+        .accessibilityLabel(Self.accessibilityText(for: calendarDate, in: language))
     }
 
     @ViewBuilder
@@ -40,12 +40,17 @@ public struct FourPillarsView: View {
             Text(title)
                 .font(.caption2)
                 .foregroundStyle(theme.secondaryTextColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
 
             if let ganzhi {
                 Text(ganzhi.localizedName(in: language))
                     .font(.title3)
                     .fontWeight(.medium)
                     .foregroundStyle(theme.primaryTextColor)
+                    // Pinyin pairs ("Jiǎchén") outgrow a narrow column.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             } else {
                 Text("--")
                     .font(.title3)
@@ -57,14 +62,16 @@ public struct FourPillarsView: View {
         .background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 8))
     }
 
-    private var accessibilityText: String {
+    /// The spoken summary: "四柱: 年甲辰, …" or "Four Pillars: Year Jiǎchén, …".
+    nonisolated static func accessibilityText(for calendarDate: CalendarDate, in language: DisplayLanguage) -> String {
         let pillars = [
             (language.string("年"), calendarDate.nianZhu),
             (language.string("月"), calendarDate.yueZhu),
             (language.string("日"), calendarDate.riZhu),
             (language.string("時"), calendarDate.shiZhu)
         ]
-        return language.string("四柱: ") + pillars.map { "\($0.0)\($0.1?.localizedName(in: language) ?? "")" }.joined(separator: ", ")
+        let space = language.isChinese ? "" : " "
+        return language.string("四柱: ") + pillars.map { "\($0.0)\(space)\($0.1?.localizedName(in: language) ?? "")" }.joined(separator: ", ")
     }
 }
 

@@ -1,4 +1,5 @@
 import SwiftUI
+import ChineseAstrologyCalendar
 
 /// A compact horizontal scrollable week strip.
 ///
@@ -10,6 +11,7 @@ public struct WeekStripView: View {
 
     @Environment(\.calendarTheme) private var theme
     @Environment(\.calendarLanguage) private var language
+    @Environment(\.locale) private var locale
 
     public init(viewModel: MonthlyCalendarViewModel) {
         self.viewModel = viewModel
@@ -62,7 +64,9 @@ public struct WeekStripView: View {
     private var weekdayLabels: some View {
         HStack(spacing: 4) {
             ForEach(
-                Array(viewModel.currentMonth.calendar.veryShortWeekdaySymbols.enumerated()),
+                Array(viewModel.currentMonth.calendar
+                    .veryShortWeekdaySymbols(in: language, locale: locale)
+                    .enumerated()),
                 id: \.offset
             ) { index, symbol in
                 Text(symbol)

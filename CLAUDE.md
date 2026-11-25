@@ -28,7 +28,7 @@ xcodebuild test \
 
 ## Architecture
 
-Swift Package (swift-tools-version 6.0). Depends on [ChineseAstrologyCalendar](https://github.com/xiangyu-sun/ChineseAstrologyCalendar) for all Chinese calendar computations — this package only provides SwiftUI UI layer on top of it.
+Swift Package (swift-tools-version 6.0). Depends on [ChineseAstrologyCalendar](https://github.com/xiangyu-sun/ChineseAstrologyCalendar) (4.4.0+) for all Chinese calendar computations — this package only provides SwiftUI UI layer on top of it.
 
 Platforms: iOS 17+, macOS 14+, watchOS 10+, visionOS 1+. Uses `@Observable` macro (not `ObservableObject`).
 
@@ -54,11 +54,21 @@ ChineseCalendarView          ← top-level; owns MonthlyCalendarViewModel + Year
 
 Components (`DayCellView`, `SolarTermBadge`, `FourPillarsView`, `TwelveGodsView`, `MoonPhaseView`, `LunarMansionView`, `JieqiDetailView`, `MonthHeaderView`, `WeekdayHeaderView`) are internal building blocks consumed by the views above.
 
+### Localization
+
+Views read `\.calendarLanguage` (`DisplayLanguage`, default `.zhHant`). UI strings are in `Resources/Localizable.xcstrings` (zh-Hant, zh-Hans, en, es; `ru` falls back to English) and are read through `DisplayLanguage.string(_:)` in `Localization/CalendarLanguage.swift`. A new key needs all four values; `StringTableTests` enforces it.
+
+- Library names come from `localizedName(in:)`. Traditional-only almanac prose goes through `prose(_:)`.
+- Only Spanish forces a date locale (`dateLocale(preferring:)`); other languages follow the view's `\.locale`.
+- Spanish runs long: keep labels short, and give columns that hold names `lineLimit` + `minimumScaleFactor` or room to wrap.
+
 ### Tests
 
 Use Swift Testing (`@Suite`, `@Test`, `#expect`) — not XCTest. Tests live in `Tests/ChineseTranditionalCalendarUITests/`.
 - `ModelTests.swift` — `CalendarDate`, `CalendarMonth`
 - `ViewModelTests.swift` — ViewModel navigation
+- `LocalizationTests.swift` — string catalog completeness and per-language text
+- `DayLabelTests.swift` — day-cell label priority
 - `SnapshotTests.swift` — pixel snapshots via `pointfreeco/swift-snapshot-testing`; gated `#if os(iOS)`, skipped under `swift test` on macOS. Uses `record: .missing` — records new baselines automatically on first iOS sim run, then diffs on subsequent runs. Baselines stored in `__Snapshots__/` next to the test file; must be committed. Uses fixed dates (2026-03-15, 2026-03-20, 2026-02-17) — never `.now`.
 
 ### Example app

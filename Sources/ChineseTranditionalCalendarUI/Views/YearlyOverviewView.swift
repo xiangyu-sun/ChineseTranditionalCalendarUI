@@ -1,4 +1,5 @@
 import SwiftUI
+import ChineseAstrologyCalendar
 
 /// A yearly overview showing 12 mini-month grids.
 ///
@@ -11,6 +12,7 @@ public struct YearlyOverviewView: View {
 
     @Environment(\.calendarTheme) private var theme
     @Environment(\.calendarLanguage) private var language
+    @Environment(\.locale) private var locale
     @ScaledMetric(relativeTo: .caption2) private var miniCellFontSize: CGFloat = 7
 
     public init(
@@ -88,7 +90,7 @@ public struct YearlyOverviewView: View {
     @ViewBuilder
     private func miniMonthView(_ month: CalendarMonth) -> some View {
         VStack(spacing: 2) {
-            Text(month.firstDayOfMonth, format: .dateTime.month(.abbreviated))
+            Text(month.abbreviatedName(in: language, locale: locale))
                 .font(.caption)
                 .fontWeight(.semibold)
 
@@ -97,7 +99,7 @@ public struct YearlyOverviewView: View {
         .padding(6)
         .background(.quaternary.opacity(0.2), in: RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(month.firstDayOfMonth.formatted(.dateTime.month(.wide))) \(viewModel.year)")
+        .accessibilityLabel(month.accessibilityName(in: language, locale: locale))
     }
 
     @ViewBuilder

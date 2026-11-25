@@ -1,4 +1,5 @@
 import Foundation
+import ChineseAstrologyCalendar
 
 /// Represents a calendar month and its grid of dates.
 ///
@@ -87,6 +88,42 @@ public struct CalendarMonth: Identifiable, Hashable, Sendable {
         f.dateFormat = "MMMM y"
         return f
     }()
+
+    /// The title in `language`: "Marzo de 2026" in Spanish, in `locale` when it
+    /// is a Spanish one. Every other language returns ``title``.
+    ///
+    /// Pass the view's `\.locale` as `locale`.
+    public func title(in language: DisplayLanguage, locale: Locale = .current) -> String {
+        guard language == .es else { return title }
+        return standaloneText(.init().month(.wide).year(), in: language, locale: locale)
+    }
+
+    /// The short month name heading a mini month ("Mar"; "Sept" in Spanish).
+    func abbreviatedName(in language: DisplayLanguage, locale: Locale) -> String {
+        guard language == .es else {
+            return firstDayOfMonth.formatted(.dateTime.month(.abbreviated).locale(locale))
+        }
+        return standaloneText(.init().month(.abbreviated), in: language, locale: locale)
+    }
+
+    /// The spoken name of a mini month, including the year.
+    func accessibilityName(in language: DisplayLanguage, locale: Locale) -> String {
+        guard language == .es else {
+            return "\(firstDayOfMonth.formatted(.dateTime.month(.wide).locale(locale))) \(year)"
+        }
+        return title(in: language, locale: locale)
+    }
+
+    /// `style` applied to this month in `language`'s locale, with the first
+    /// letter capitalised: Spanish month names are lower case mid-sentence, but
+    /// these are headings.
+    private func standaloneText(_ style: Date.FormatStyle, in language: DisplayLanguage, locale: Locale) -> String {
+        var style = style.locale(language.dateLocale(preferring: locale))
+        style.calendar = calendar
+        style.timeZone = calendar.timeZone
+        let text = firstDayOfMonth.formatted(style)
+        return text.prefix(1).uppercased() + text.dropFirst()
+    }
 
     // MARK: - Navigation
 

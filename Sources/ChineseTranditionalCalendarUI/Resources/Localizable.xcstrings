@@ -10,6 +10,42 @@
             "value" : "%1$@ Year of the %2$@"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Año del %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@年"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@年"
+          }
+        }
+      }
+    },
+    "%1$@ Year of the %2$@ (feminine)" : {
+      "comment" : "Zodiac year line for animals whose Spanish name is feminine (Rata, Serpiente, Cabra). %1$@ is the emoji, %2$@ the animal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Year of the %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Año de la %2$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,6 +67,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@, Auspicious: %3$@, Avoid: %4$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, Favorable: %3$@, Evitar: %4$@"
           }
         },
         "zh-Hans" : {
@@ -56,6 +98,12 @@
             "value" : "%1$@ year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año %1$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -77,6 +125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direction: %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección: %1$@"
           }
         },
         "zh-Hans" : {
@@ -102,6 +156,12 @@
             "value" : "%1$@ hour"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora %1$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -123,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calendar view mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de vista del calendario"
           }
         },
         "zh-Hans" : {
@@ -148,6 +214,12 @@
             "value" : "Current year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año actual"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Date"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
           }
         },
         "zh-Hans" : {
@@ -194,6 +272,12 @@
             "value" : "Done"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -215,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Double tap to view full almanac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca dos veces para ver el almanaque completo"
           }
         },
         "zh-Hans" : {
@@ -240,6 +330,12 @@
             "value" : "Go to today"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir a hoy"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -261,6 +357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes"
           }
         },
         "zh-Hans" : {
@@ -286,6 +388,12 @@
             "value" : "Monthly calendar, %1$@"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendario mensual, %1$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -307,6 +415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes siguiente"
           }
         },
         "zh-Hans" : {
@@ -332,6 +446,12 @@
             "value" : "Next year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año siguiente"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -353,6 +473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previous month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes anterior"
           }
         },
         "zh-Hans" : {
@@ -378,6 +504,12 @@
             "value" : "Previous year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año anterior"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select a day"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona un día"
           }
         },
         "zh-Hans" : {
@@ -424,6 +562,12 @@
             "value" : "Switch between monthly, weekly, and yearly views"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia entre las vistas mensual, semanal y anual"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,6 +589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Today"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy"
           }
         },
         "zh-Hans" : {
@@ -470,6 +620,12 @@
             "value" : "View"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -491,6 +647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View details for %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver detalles: %1$@"
           }
         },
         "zh-Hans" : {
@@ -516,6 +678,12 @@
             "value" : "Week"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semana"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -537,6 +705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weekday headers"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Días de la semana"
           }
         },
         "zh-Hans" : {
@@ -562,6 +736,12 @@
             "value" : "Year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -583,6 +763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lunar mansion"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mansión lunar"
           }
         },
         "zh-Hans" : {
@@ -608,6 +794,12 @@
             "value" : "Quarter-hour: %1$@"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ke: %1$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Four Pillars: "
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuatro Pilares: "
           }
         },
         "zh-Hans" : {
@@ -654,6 +852,12 @@
             "value" : "Four Pillars (BaZi)"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuatro Pilares (Bazi)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auspicious"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorable"
           }
         },
         "zh-Hans" : {
@@ -700,6 +910,12 @@
             "value" : "Year"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -721,6 +937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Year pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año"
           }
         },
         "zh-Hans" : {
@@ -746,6 +968,12 @@
             "value" : "Twelve Day Officers"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doce Dioses"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -767,6 +995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avoid"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evitar"
           }
         },
         "zh-Hans" : {
@@ -792,6 +1026,12 @@
             "value" : "Day"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -813,6 +1053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Day pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día"
           }
         },
         "zh-Hans" : {
@@ -838,6 +1084,12 @@
             "value" : "Hour"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -859,6 +1111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hour pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
           }
         },
         "zh-Hans" : {
@@ -884,6 +1142,12 @@
             "value" : "Shichen (double-hour)"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen (hora doble)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -902,6 +1166,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen: %1$@, %2$@"
+          }
+        },
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shichen: %1$@, %2$@"
@@ -930,6 +1200,12 @@
             "value" : "Month"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Month pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes"
           }
         },
         "zh-Hans" : {
@@ -976,6 +1258,12 @@
             "value" : "Moon phase"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase lunar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -997,6 +1285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moon phase: %1$@, %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase lunar: %1$@, %2$@"
           }
         },
         "zh-Hans" : {
@@ -1022,6 +1316,12 @@
             "value" : "Solar term"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Término solar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1045,6 +1345,12 @@
             "value" : "Solar term: %1$@"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Término solar: %1$@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1066,6 +1372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meridian: %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meridiano: %1$@"
           }
         },
         "zh-Hans" : {

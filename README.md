@@ -9,6 +9,7 @@ Built on top of [ChineseAstrologyCalendar](https://github.com/xiangyu-sun/Chines
 - Swift 6.0+
 - iOS 17+ / macOS 14+ / watchOS 10+ / visionOS 1+
 - Xcode 16+
+- [ChineseAstrologyCalendar](https://github.com/xiangyu-sun/ChineseAstrologyCalendar) 4.4.0+
 
 ## Installation
 
@@ -113,17 +114,30 @@ MonthlyCalendarViewModel(configuration: config)
 
 ## Localization
 
-Views read `\.calendarLanguage` (default `.zhHant`); UI strings are localized into zh-Hans and en.
+Views read `\.calendarLanguage` (default `.zhHant`); UI strings are localized into zh-Hant, zh-Hans,
+en and es. Russian falls back to English.
 
 ```swift
 ChineseCalendarView()
-    .environment(\.calendarLanguage, .zhHans) // or .en
+    .environment(\.calendarLanguage, .es) // or .zhHans, .en
 ```
+
+To follow the app's UI language, pass
+`DisplayLanguage(identifier: Bundle.main.preferredLocalizations.first ?? "en")`.
+
+In Spanish, Gregorian dates, month names, weekday symbols and double-hour ranges are formatted in a
+Spanish locale (the view's `\.locale` when it is Spanish, so its region is kept, else `es`). The other
+languages format dates in the device's locale. For your own month header use
+`month.title(in: language, locale: locale)`; `month.title` is not language-aware.
+
+Named days from `CalendarConfiguration.specialDaySources` carry their own text, so give those sources
+a matching content provider, e.g. `LocalizedFestivalContentProvider(language: .es)` and
+`LocalizedJieqiContentProvider(language: .es)`.
 
 Model text is available per language, e.g. `calendarDate.lunarMonthName(in: .en)` and
 `calendarDate.chineseYearMonthDate(in: .zhHans)`; the existing properties still return Traditional Chinese.
-Long-form almanac prose (Twelve Gods advice, solar-term tips) exists in Traditional Chinese only: it is
-converted for zh-Hans and shown as-is otherwise. Strings live in `Resources/Localizable.xcstrings`.
+Long-form almanac prose (Twelve Gods advice, solar-term tips and seasonal foods) exists in Traditional
+Chinese only: it is converted for zh-Hans and shown as-is otherwise. Strings live in `Resources/Localizable.xcstrings`.
 
 ## Theming
 

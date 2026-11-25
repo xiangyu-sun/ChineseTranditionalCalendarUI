@@ -1,4 +1,5 @@
 import SwiftUI
+import ChineseAstrologyCalendar
 
 /// Header showing the month title, year, and navigation arrows.
 public struct MonthHeaderView: View {
@@ -10,6 +11,7 @@ public struct MonthHeaderView: View {
 
     @Environment(\.calendarTheme) private var theme
     @Environment(\.calendarLanguage) private var language
+    @Environment(\.locale) private var locale
 
     public init(
         month: CalendarMonth,
@@ -32,7 +34,7 @@ public struct MonthHeaderView: View {
             Spacer()
 
             VStack(spacing: 2) {
-                Text(month.title)
+                Text(month.title(in: language, locale: locale))
                     .font(theme.headerFont)
 
                 // Chinese year info for the first day
