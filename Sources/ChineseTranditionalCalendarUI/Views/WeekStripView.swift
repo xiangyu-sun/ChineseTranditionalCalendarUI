@@ -95,11 +95,11 @@ public struct WeekStripView: View {
                 lunarText: calDate.lunarDayName(in: language),
                 language: language
             ) {
-                Text(label.text)
+                Text(label.cellText(in: language))
                     .font(.caption2)
                     .foregroundStyle(labelColor(label))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(language.cellScaleFactor(0.5))
             }
         }
         .frame(maxWidth: .infinity, minHeight: 40)

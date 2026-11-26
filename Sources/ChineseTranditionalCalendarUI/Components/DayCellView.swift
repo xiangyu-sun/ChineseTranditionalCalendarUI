@@ -45,11 +45,12 @@ public struct DayCellView: View {
 
             // Festival, solar term or lunar day
             if let label {
-                Text(label.text)
+                Text(label.cellText(in: language))
                     .font(theme.lunarDayFont)
                     .foregroundStyle(labelColor(label))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(language.cellScaleFactor(0.7))
+                    .padding(.horizontal, -label.cellOutset(in: language, padding: theme.cellPadding))
             }
         }
         .padding(theme.cellPadding)

@@ -125,6 +125,10 @@ ChineseCalendarView()
 To follow the app's UI language, pass
 `DisplayLanguage(identifier: Bundle.main.preferredLocalizations.first ?? "en")`.
 
+Spanish names are too long for a day cell, so the month grid, week strip and `DayCellView` show short
+forms there for solar terms, festivals and leap months ("Peq. calor", "Gran calor", "6.º bis"). Detail
+screens and VoiceOver keep the full names. User-defined days are shown as given and may be truncated.
+
 In Spanish, Gregorian dates, month names, weekday symbols and double-hour ranges are formatted in a
 Spanish locale (the view's `\.locale` when it is Spanish, so its region is kept, else `es`). The other
 languages format dates in the device's locale. For your own month header use

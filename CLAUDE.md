@@ -61,6 +61,8 @@ Views read `\.calendarLanguage` (`DisplayLanguage`, default `.zhHant`). UI strin
 - Library names come from `localizedName(in:)`. Traditional-only almanac prose goes through `prose(_:)`.
 - Only Spanish forces a date locale (`dateLocale(preferring:)`); other languages follow the view's `\.locale`.
 - Spanish runs long: keep labels short, and give columns that hold names `lineLimit` + `minimumScaleFactor` or room to wrap.
+- Day cells draw `DayLabel.cellText(in:)`, not `text`: Spanish short forms live in `Models/CompactDayLabel.swift`
+  (at most 10 characters, unique, width-tested). Cells stay one line so the app's large widget keeps its height.
 
 ### Tests
 
