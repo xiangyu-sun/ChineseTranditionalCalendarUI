@@ -1,0 +1,25 @@
+CLAUDE.md
+  s_a675b5ad0a33fe::t_2de74efc2364d7 21
+Sources/ChineseTranditionalCalendarUI/Almanac/AlmanacPage.swift
+  s_a675b5ad0a33fe::t_ac768621fa6dad 184-185,211-212,257-261
+Sources/ChineseTranditionalCalendarUI/Components/MonthHeaderView.swift
+  s_a675b5ad0a33fe::t_004117764e9608 47-49
+Sources/ChineseTranditionalCalendarUI/Shaders/Almanac.metal
+  s_a675b5ad0a33fe::t_d55af63f6d76b5 26,36-39,57-64,67,71-75,77-81,83-92,94-106,108-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4ab7d111a108652f03dbc4a76aecf7fb16c06bdd",
+  "prompts": {},
+  "sessions": {
+    "s_a675b5ad0a33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c3bec4-ca1d-4324-b8f5-533aa4a368c0",
+        "model": "unknown"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
