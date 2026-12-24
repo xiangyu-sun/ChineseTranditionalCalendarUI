@@ -1,0 +1,37 @@
+CLAUDE.md
+  s_1ab0f6e8fc590a::t_cbcb4062fcddd8 20-21
+Sources/ChineseTranditionalCalendarUI/Almanac/AlmanacCalligraphy.swift
+  s_1ab0f6e8fc590a::t_265a980dad3346 1-68
+Sources/ChineseTranditionalCalendarUI/Almanac/AlmanacPage.swift
+  s_1ab0f6e8fc590a::t_409109e571dbee 271-352,365-379
+Sources/ChineseTranditionalCalendarUI/Components/FourPillarsView.swift
+  s_1ab0f6e8fc590a::t_2cbecef8491216 48
+Sources/ChineseTranditionalCalendarUI/Components/JieqiDetailView.swift
+  s_1ab0f6e8fc590a::t_3cfd906f9dafaf 25
+Sources/ChineseTranditionalCalendarUI/Components/LunarMansionView.swift
+  s_1ab0f6e8fc590a::t_018ce4e9cc9a0c 27
+Sources/ChineseTranditionalCalendarUI/Components/TwelveGodsView.swift
+  s_1ab0f6e8fc590a::t_def427049e8098 36
+Sources/ChineseTranditionalCalendarUI/Shaders/Almanac.metal
+  s_1ab0f6e8fc590a::t_e55e910c272b6e 134-214
+Sources/ChineseTranditionalCalendarUI/Views/DayDetailView.swift
+  s_1ab0f6e8fc590a::t_7d0dd851dded37 119,123,151
+Tests/ChineseTranditionalCalendarUITests/AlmanacThemeTests.swift
+  s_1ab0f6e8fc590a::t_c949fbca437491 35-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "28a641e275567d2b11bdc63ac3b4621ffed3d238",
+  "prompts": {},
+  "sessions": {
+    "s_1ab0f6e8fc590a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "011418be-e1d0-4432-adf0-63acfe9cc9ec",
+        "model": "unknown"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
