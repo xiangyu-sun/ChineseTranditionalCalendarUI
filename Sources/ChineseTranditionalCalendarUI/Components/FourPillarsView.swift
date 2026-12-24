@@ -45,8 +45,7 @@ public struct FourPillarsView: View {
 
             if let ganzhi {
                 Text(ganzhi.localizedName(in: language))
-                    .font(.title3)
-                    .fontWeight(.medium)
+                    .almanacDisplay(.title3, weight: .medium)
                     .foregroundStyle(theme.primaryTextColor)
                     // Pinyin pairs ("Jiǎchén") outgrow a narrow column.
                     .lineLimit(1)

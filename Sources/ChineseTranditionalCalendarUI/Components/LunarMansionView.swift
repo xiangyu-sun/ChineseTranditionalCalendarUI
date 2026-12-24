@@ -24,8 +24,7 @@ public struct LunarMansionView: View {
             HStack(spacing: 12) {
                 VStack(spacing: 4) {
                     Text(mansion.localizedName(in: language))
-                        .font(.title2)
-                        .fontWeight(.bold)
+                        .almanacDisplay(.title2, weight: .bold)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
