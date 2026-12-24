@@ -17,7 +17,7 @@ public struct SolarTermBadge: View {
         Text(jieqi.localizedName(in: language))
             .font(.caption2)
             .fontWeight(.medium)
-            .foregroundStyle(.white)
+            .foregroundStyle(theme.pageStyle == .almanac ? theme.backgroundColor : .white)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(theme.solarTermColor, in: Capsule())

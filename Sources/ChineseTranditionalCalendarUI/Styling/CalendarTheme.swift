@@ -6,6 +6,21 @@ import SwiftUI
 /// Passed through the SwiftUI environment.
 public struct CalendarTheme: Sendable {
 
+    // MARK: - Page Style
+
+    /// How the calendar page is drawn, beyond its colors and fonts.
+    public enum PageStyle: Sendable {
+        /// Flat, on `backgroundColor`.
+        case plain
+        /// Like a printed tear-off almanac (老黃曆): paper texture, a red header
+        /// band, ruled rows, heavy numerals, a seal on the selected day, and a
+        /// page that tears off when the month changes.
+        case almanac
+    }
+
+    /// How the calendar page is drawn.
+    public var pageStyle: PageStyle
+
     // MARK: - Colors
 
     /// Primary text color for day numbers.
@@ -23,6 +38,9 @@ public struct CalendarTheme: Sendable {
     /// Color for weekend day numbers.
     public var weekendColor: Color
 
+    /// Color for weekday day numbers. `nil` uses `primaryTextColor`.
+    public var weekdayColor: Color?
+
     /// Color for solar term badges.
     public var solarTermColor: Color
 
@@ -35,6 +53,21 @@ public struct CalendarTheme: Sendable {
 
     /// Color for inauspicious indicators (黑道).
     public var inauspiciousColor: Color
+
+    /// The seal on the selected day. Used by the almanac page style.
+    public var selectionColor: Color
+
+    /// Text on `selectionColor`. Used by the almanac page style.
+    public var selectedTextColor: Color
+
+    /// The rules between rows. Used by the almanac page style.
+    public var ruleColor: Color
+
+    /// The header band and page frame. Used by the almanac page style.
+    public var headerBackgroundColor: Color
+
+    /// Text and buttons on the header band. Used by the almanac page style.
+    public var headerTextColor: Color
 
     // MARK: - Fonts
 
@@ -75,7 +108,14 @@ public struct CalendarTheme: Sendable {
         headerFont: Font = .headline,
         rowSpacing: CGFloat = 4,
         columnSpacing: CGFloat = 0,
-        cellPadding: CGFloat = 4
+        cellPadding: CGFloat = 4,
+        pageStyle: PageStyle = .plain,
+        weekdayColor: Color? = nil,
+        selectionColor: Color = .red,
+        selectedTextColor: Color = .white,
+        ruleColor: Color = .gray.opacity(0.3),
+        headerBackgroundColor: Color = .red,
+        headerTextColor: Color = .white
     ) {
         self.primaryTextColor = primaryTextColor
         self.secondaryTextColor = secondaryTextColor
@@ -92,29 +132,51 @@ public struct CalendarTheme: Sendable {
         self.rowSpacing = rowSpacing
         self.columnSpacing = columnSpacing
         self.cellPadding = cellPadding
+        self.pageStyle = pageStyle
+        self.weekdayColor = weekdayColor
+        self.selectionColor = selectionColor
+        self.selectedTextColor = selectedTextColor
+        self.ruleColor = ruleColor
+        self.headerBackgroundColor = headerBackgroundColor
+        self.headerTextColor = headerTextColor
     }
 
     /// The default theme.
     public static let `default` = CalendarTheme()
 
-    /// A traditional Chinese red-and-gold theme.
+    /// A printed almanac (老黃曆): green weekdays and red weekends on newsprint.
     public static let traditional = CalendarTheme(
-        primaryTextColor: .primary,
-        secondaryTextColor: .brown,
-        accentColor: .red,
-        backgroundColor: .clear,
-        weekendColor: .red,
-        solarTermColor: .green,
-        festivalColor: .red,
-        auspiciousColor: .yellow,
-        inauspiciousColor: .gray,
+        primaryTextColor: AlmanacPalette.ink.color,
+        secondaryTextColor: AlmanacPalette.fadedInk.color,
+        accentColor: AlmanacPalette.red.color,
+        backgroundColor: AlmanacPalette.paper.color,
+        weekendColor: AlmanacPalette.red.color,
+        solarTermColor: AlmanacPalette.green.color,
+        festivalColor: AlmanacPalette.red.color,
+        // 宜 in red and 忌 in black, as almanacs print them.
+        auspiciousColor: AlmanacPalette.red.color,
+        inauspiciousColor: AlmanacPalette.ink.color,
         dayNumberFont: .body.weight(.medium),
         lunarDayFont: .caption,
-        headerFont: .headline.weight(.bold),
+        headerFont: .title3.weight(.bold),
         rowSpacing: 6,
         columnSpacing: 2,
-        cellPadding: 6
+        cellPadding: 6,
+        pageStyle: .almanac,
+        weekdayColor: AlmanacPalette.green.color,
+        selectionColor: AlmanacPalette.seal.color,
+        selectedTextColor: AlmanacPalette.bandText.color,
+        ruleColor: AlmanacPalette.rule.color,
+        headerBackgroundColor: AlmanacPalette.band.color,
+        headerTextColor: AlmanacPalette.bandText.color
     )
+}
+
+extension CalendarTheme {
+    /// The color of a day number that is neither selected nor today.
+    func dayColor(isWeekend: Bool) -> Color {
+        isWeekend ? weekendColor : weekdayColor ?? primaryTextColor
+    }
 }
 
 // MARK: - Environment Key

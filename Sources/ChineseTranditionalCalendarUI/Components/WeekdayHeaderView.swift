@@ -41,7 +41,7 @@ public struct WeekdayHeaderView: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, theme.pageStyle == .almanac ? 6 : nil)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(language.string("Weekday headers"))
     }

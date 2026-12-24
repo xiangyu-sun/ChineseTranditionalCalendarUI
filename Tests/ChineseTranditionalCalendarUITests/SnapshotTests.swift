@@ -56,7 +56,7 @@ struct DayCellViewSnapshots {
         )
     }
 
-    @Test func traditionalTheme() {
+    @Test func dayCell_traditionalTheme() {
         assertSnapshot(
             of: DayCellView(calendarDate: CalendarDate(date: Fixture.regular), isSelected: true)
                 .calendarTheme(.traditional),
@@ -119,14 +119,14 @@ struct SolarTermBadgeSnapshots {
 @MainActor
 struct FourPillarsViewSnapshots {
 
-    @Test func defaultTheme() {
+    @Test func fourPillars_defaultTheme() {
         assertSnapshot(
             of: FourPillarsView(calendarDate: CalendarDate(date: Fixture.regular)).padding(),
             as: .image(layout: .fixed(width: 360, height: 120))
         )
     }
 
-    @Test func traditionalTheme() {
+    @Test func fourPillars_traditionalTheme() {
         assertSnapshot(
             of: FourPillarsView(calendarDate: CalendarDate(date: Fixture.regular))
                 .padding()
@@ -158,7 +158,7 @@ struct MonthlyCalendarViewSnapshots {
         )
     }
 
-    @Test func mondayStart() {
+    @Test func month_mondayStart() {
         let config = CalendarConfiguration(firstWeekday: 2)
         let vm = MonthlyCalendarViewModel(date: Fixture.regular, configuration: config)
         assertSnapshot(
@@ -167,7 +167,7 @@ struct MonthlyCalendarViewSnapshots {
         )
     }
 
-    @Test func traditionalTheme() {
+    @Test func month_traditionalTheme() {
         let vm = MonthlyCalendarViewModel(date: Fixture.regular)
         assertSnapshot(
             of: MonthlyCalendarView(viewModel: vm).calendarTheme(.traditional),

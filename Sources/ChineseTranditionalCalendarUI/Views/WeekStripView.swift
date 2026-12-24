@@ -38,6 +38,8 @@ public struct WeekStripView: View {
         }
     }
 
+    private var isAlmanac: Bool { theme.pageStyle == .almanac }
+
     // MARK: - Week Dates
 
     /// The 7 dates of the current week based on the selected date or the displayed month's first day.
@@ -87,7 +89,8 @@ public struct WeekStripView: View {
         VStack(spacing: 2) {
             Text("\(calDate.dayOfMonth)")
                 .font(.callout)
-                .fontWeight(isSelected ? .bold : .regular)
+                .fontWeight(isAlmanac ? .heavy : isSelected ? .bold : .regular)
+                .fontWidth(isAlmanac ? .condensed : nil)
                 .foregroundStyle(dayColor(calDate, isSelected: isSelected))
 
             if let label = calDate.dayLabel(
@@ -97,20 +100,26 @@ public struct WeekStripView: View {
             ) {
                 Text(label.cellText(in: language))
                     .font(.caption2)
-                    .foregroundStyle(labelColor(label))
+                    .foregroundStyle(isAlmanac && isSelected ? theme.selectedTextColor : labelColor(label))
                     .lineLimit(1)
                     .minimumScaleFactor(language.cellScaleFactor(0.5))
             }
         }
+        .padding(.vertical, isAlmanac ? 6 : 0)
         .frame(maxWidth: .infinity, minHeight: 40)
+        .background {
+            if isAlmanac {
+                AlmanacDayMark(isSelected: isSelected, isToday: calDate.isToday, seed: calDate.dayOfMonth)
+            }
+        }
         .background(
-            isSelected
+            isSelected && !isAlmanac
                 ? AnyShapeStyle(theme.accentColor.opacity(0.15))
                 : AnyShapeStyle(.clear),
             in: RoundedRectangle(cornerRadius: 8)
         )
         .overlay {
-            if calDate.isToday && !isSelected {
+            if calDate.isToday && !isSelected && !isAlmanac {
                 RoundedRectangle(cornerRadius: 8)
                     .strokeBorder(theme.accentColor.opacity(0.5), lineWidth: 1)
             }
@@ -128,10 +137,9 @@ public struct WeekStripView: View {
     }
 
     private func dayColor(_ calDate: CalendarDate, isSelected: Bool) -> Color {
-        if isSelected { return theme.accentColor }
+        if isSelected { return isAlmanac ? theme.selectedTextColor : theme.accentColor }
         if calDate.isToday { return theme.accentColor }
-        if calDate.isWeekend { return theme.weekendColor }
-        return theme.primaryTextColor
+        return theme.dayColor(isWeekend: calDate.isWeekend)
     }
 
     // MARK: - Gesture

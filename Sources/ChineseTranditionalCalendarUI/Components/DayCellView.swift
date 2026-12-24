@@ -41,12 +41,15 @@ public struct DayCellView: View {
             // Gregorian day number
             Text("\(calendarDate.dayOfMonth)")
                 .font(theme.dayNumberFont)
+                .fontWeight(isAlmanac ? .heavy : nil)
+                .fontWidth(isAlmanac ? .condensed : nil)
                 .foregroundStyle(dayNumberColor)
 
             // Festival, solar term or lunar day
             if let label {
                 Text(label.cellText(in: language))
                     .font(theme.lunarDayFont)
+                    .fontWeight(isAlmanac ? .medium : nil)
                     .foregroundStyle(labelColor(label))
                     .lineLimit(1)
                     .minimumScaleFactor(language.cellScaleFactor(0.7))
@@ -55,8 +58,13 @@ public struct DayCellView: View {
         }
         .padding(theme.cellPadding)
         .frame(maxWidth: .infinity, minHeight: 44)
+        .background {
+            if isAlmanac {
+                AlmanacDayMark(isSelected: isSelected, isToday: isToday, seed: calendarDate.dayOfMonth)
+            }
+        }
         .background(cellBackground)
-        .clipShape(.rect(cornerRadius: 8))
+        .clipShape(.rect(cornerRadius: isAlmanac ? 0 : 8))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -65,12 +73,18 @@ public struct DayCellView: View {
 
     // MARK: - Private
 
+    private var isAlmanac: Bool { theme.pageStyle == .almanac }
+
+    /// On the almanac's solid seal every text is knocked out of the ink.
+    private var isOnSeal: Bool { isAlmanac && isSelected }
+
     private var label: DayLabel? {
         calendarDate.dayLabel(configuration: configuration, language: language)
     }
 
     private func labelColor(_ label: DayLabel) -> Color {
-        switch label {
+        if isOnSeal { return theme.selectedTextColor }
+        return switch label {
         case .festival: theme.festivalColor
         case .solarTerm: theme.solarTermColor
         case .lunar: theme.secondaryTextColor
@@ -78,16 +92,15 @@ public struct DayCellView: View {
     }
 
     private var dayNumberColor: Color {
+        if isOnSeal { return theme.selectedTextColor }
         if isToday {
             return theme.accentColor
         }
-        if calendarDate.isWeekend {
-            return theme.weekendColor
-        }
-        return theme.primaryTextColor
+        return theme.dayColor(isWeekend: calendarDate.isWeekend)
     }
 
     private var cellBackground: some ShapeStyle {
+        if isAlmanac { return AnyShapeStyle(.clear) }
         if isSelected {
             return AnyShapeStyle(theme.accentColor.opacity(0.15))
         }

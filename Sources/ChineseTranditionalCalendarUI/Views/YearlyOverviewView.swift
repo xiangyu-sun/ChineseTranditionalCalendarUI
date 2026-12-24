@@ -70,7 +70,7 @@ public struct YearlyOverviewView: View {
                 if let chineseYearText = chineseYearLabel {
                     Text(chineseYearText)
                         .font(.caption)
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(theme.pageStyle == .almanac ? theme.headerTextColor : theme.secondaryTextColor)
                 }
             }
 
@@ -83,6 +83,8 @@ public struct YearlyOverviewView: View {
                 .labelStyle(.iconOnly)
         }
         .padding(.horizontal)
+        .padding(.vertical, theme.pageStyle == .almanac ? 8 : 0)
+        .calendarHeaderStyle()
     }
 
     // MARK: - Mini Month
@@ -97,7 +99,13 @@ public struct YearlyOverviewView: View {
             miniGrid(for: month)
         }
         .padding(6)
-        .background(.quaternary.opacity(0.2), in: RoundedRectangle(cornerRadius: 8))
+        .background {
+            if theme.pageStyle == .almanac {
+                Rectangle().strokeBorder(theme.ruleColor, lineWidth: 1)
+            } else {
+                RoundedRectangle(cornerRadius: 8).fill(.quaternary.opacity(0.2))
+            }
+        }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(month.accessibilityName(in: language, locale: locale))
     }
@@ -131,10 +139,7 @@ public struct YearlyOverviewView: View {
         if calDate.jieqi != nil {
             return theme.solarTermColor
         }
-        if calDate.isWeekend {
-            return theme.weekendColor
-        }
-        return theme.primaryTextColor
+        return theme.dayColor(isWeekend: calDate.isWeekend)
     }
 
     /// Chinese year label (e.g. "甲辰年 🐉") for the currently displayed year.

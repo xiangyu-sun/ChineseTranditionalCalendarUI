@@ -21,7 +21,7 @@ Add the dependency to your `Package.swift`:
 dependencies: [
     .package(
         url: "https://github.com/xiangyu-sun/ChineseTranditionalCalendarUI.git",
-        branch: "master"
+        from: "1.2.0"
     )
 ]
 ```
@@ -153,7 +153,7 @@ MonthlyCalendarView(viewModel: viewModel)
     .calendarTheme(.default)
 
 MonthlyCalendarView(viewModel: viewModel)
-    .calendarTheme(.traditional)  // Red & gold Chinese style
+    .calendarTheme(.traditional)  // Printed almanac (老黃曆)
 
 // Custom theme
 let custom = CalendarTheme(
@@ -165,6 +165,22 @@ let custom = CalendarTheme(
 )
 MonthlyCalendarView(viewModel: viewModel)
     .calendarTheme(custom)
+```
+
+### Almanac page style
+
+`.traditional` uses `pageStyle: .almanac`, which draws the calendar like a printed tear-off almanac: green
+weekdays and red weekends on newsprint, a red perforated header band, a double-rule frame, a seal on the
+selected day, and a page that tears off when the month changes (a cross-fade with Reduce Motion). Paper, seal
+and tear are Metal shaders in `Shaders/Almanac.metal`; watchOS, which has no SwiftUI shaders, gets flat versions.
+`CalendarTheme()` stays `.plain`, so other themes are unaffected.
+
+Put the same page behind the rest of your screen:
+
+```swift
+VStack { MonthlyCalendarView(viewModel: viewModel) }
+    .background { CalendarPageBackground().ignoresSafeArea() }
+    .calendarTheme(.traditional)
 ```
 
 ## Example App

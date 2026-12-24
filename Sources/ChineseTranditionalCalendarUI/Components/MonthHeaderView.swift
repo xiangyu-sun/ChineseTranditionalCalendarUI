@@ -41,9 +41,12 @@ public struct MonthHeaderView: View {
                 if let firstDay = month.days.first {
                     Text(chineseYearText(for: firstDay))
                         .font(.caption)
-                        .foregroundStyle(theme.secondaryTextColor)
+                        .foregroundStyle(theme.pageStyle == .almanac ? theme.headerTextColor : theme.secondaryTextColor)
                 }
             }
+            // The almanac's page turn is the transition; two titles fading
+            // through each other on the band only blur it.
+            .contentTransition(theme.pageStyle == .almanac ? .identity : .interpolate)
             .accessibilityElement(children: .combine)
 
             Spacer()
@@ -58,6 +61,7 @@ public struct MonthHeaderView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
+        .calendarHeaderStyle()
     }
 
     private func chineseYearText(for date: CalendarDate) -> String {
