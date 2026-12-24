@@ -18,6 +18,7 @@ public struct DayDetailView: View {
     @Environment(\.calendarTheme) private var theme
     @Environment(\.calendarLanguage) private var language
     @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .largeTitle) private var numeralSize: CGFloat = 132
 
     public init(
         calendarDate: CalendarDate,
@@ -30,9 +31,12 @@ public struct DayDetailView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                dateHeader
-
-                Divider()
+                if theme.pageStyle == .almanac {
+                    almanacDateHeader
+                } else {
+                    dateHeader
+                    Divider()
+                }
 
                 if configuration.showFourPillars {
                     FourPillarsView(calendarDate: calendarDate)
@@ -65,7 +69,7 @@ public struct DayDetailView: View {
             }
             .padding()
         }
-        .background(theme.backgroundColor)
+        .background { CalendarPageBackground().ignoresSafeArea() }
     }
 
     // MARK: - Date Header
@@ -91,6 +95,44 @@ public struct DayDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(language.string("Date")): \(calendarDate.gregorianDateText(in: language, locale: locale)), \(calendarDate.chineseYearMonthDate(in: language))")
+    }
+
+    /// The date as a tear-off almanac prints it: one very large numeral, in red
+    /// for weekends and green otherwise.
+    private var almanacDateHeader: some View {
+        VStack(spacing: 4) {
+            Text(calendarDate.gregorianDateText(in: language, locale: locale))
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .calendarHeaderStyle()
+
+            Text(verbatim: "\(calendarDate.dayOfMonth)")
+                .font(.system(size: numeralSize, weight: .black))
+                .fontWidth(.condensed)
+                .foregroundStyle(theme.dayColor(isWeekend: calendarDate.isWeekend))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.vertical, -numeralSize * 0.08)
+
+            Text(calendarDate.chineseYearMonthDate(in: language))
+                .font(.title3.weight(.bold))
+                .fontDesign(.serif)
+                .foregroundStyle(theme.dayColor(isWeekend: calendarDate.isWeekend))
+                .multilineTextAlignment(.center)
+
+            if let zodiac = calendarDate.zodiac {
+                Text(language.zodiacYearText(zodiac))
+                    .font(.subheadline)
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+        }
+        .padding(.bottom, 10)
+        .almanacFramed()
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(language.string("Date")): \(calendarDate.gregorianDateText(in: language, locale: locale)), \(calendarDate.chineseYearMonthDate(in: language))")
     }
 

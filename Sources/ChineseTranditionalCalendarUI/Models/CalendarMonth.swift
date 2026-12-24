@@ -85,7 +85,8 @@ public struct CalendarMonth: Identifiable, Hashable, Sendable {
 
     private static let titleFormatter: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "MMMM y"
+        // The locale's own order: "March 2026", "2026年3月".
+        f.setLocalizedDateFormatFromTemplate("yMMMM")
         return f
     }()
 

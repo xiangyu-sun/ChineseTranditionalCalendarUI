@@ -31,7 +31,7 @@ let package = Package(
         .target(
             name: "ChineseTranditionalCalendarUI",
             dependencies: ["ChineseAstrologyCalendar"],
-            resources: [.process("Resources/Localizable.xcstrings")]
+            resources: [.process("Resources/Localizable.xcstrings"), .process("Shaders")]
         ),
         .testTarget(
             name: "ChineseTranditionalCalendarUITests",

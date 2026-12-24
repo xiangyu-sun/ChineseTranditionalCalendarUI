@@ -35,10 +35,19 @@ public struct MonthlyCalendarView: View {
 
             WeekdayHeaderView(calendar: viewModel.currentMonth.calendar)
 
-            MonthGridView(viewModel: viewModel)
+            if theme.pageStyle == .almanac {
+                AlmanacPageTurner(page: viewModel.currentMonth) { old, new in
+                    old.firstDayOfMonth < new.firstDayOfMonth
+                } content: { month in
+                    MonthGridView(viewModel: viewModel, month: month)
+                }
+            } else {
+                MonthGridView(viewModel: viewModel, month: viewModel.currentMonth)
+            }
         }
+        .almanacFramed(margin: 8)
         .adaptiveCalendarColumns(baseTheme: theme)
-        .background(theme.backgroundColor)
+        .background { CalendarPageBackground() }
         .gesture(swipeGesture)
         .animation(.easeInOut(duration: 0.2), value: viewModel.currentMonth)
         .accessibilityElement(children: .contain)
@@ -67,38 +76,52 @@ public struct MonthlyCalendarView: View {
 /// what lets `.adaptiveCalendarColumns` (applied on an ancestor) reach it.
 private struct MonthGridView: View {
     @Bindable var viewModel: MonthlyCalendarViewModel
+    let month: CalendarMonth
 
     @Environment(\.calendarTheme) private var theme
 
     var body: some View {
-        let gridDates = viewModel.currentMonth.gridDates
+        let gridDates = month.gridDates
+        let usedCells = month.leadingSpaces + month.days.count
         let columns = Array(repeating: GridItem(.flexible(), spacing: theme.columnSpacing), count: 7)
 
         LazyVGrid(columns: columns, spacing: theme.rowSpacing) {
-            ForEach(Array(gridDates.enumerated()), id: \.offset) { _, calDate in
-                if let calDate {
-                    Button {
-                        viewModel.select(calDate)
-                    } label: {
-                        DayCellView(
-                            calendarDate: calDate,
-                            isSelected: calDate == viewModel.selectedDate,
-                            configuration: viewModel.configuration
-                        )
-                        // A `.plain` button only hit-tests opaque content, and an
-                        // unselected cell's background is clear — without this,
-                        // clicks between the day number and lunar day (or anywhere
-                        // else in the cell) do nothing on macOS.
-                        .contentShape(Rectangle())
+            ForEach(Array(gridDates.enumerated()), id: \.offset) { index, calDate in
+                Group {
+                    if let calDate {
+                        Button {
+                            viewModel.select(calDate)
+                        } label: {
+                            DayCellView(
+                                calendarDate: calDate,
+                                isSelected: calDate == viewModel.selectedDate,
+                                configuration: viewModel.configuration
+                            )
+                            // A `.plain` button only hit-tests opaque content, and an
+                            // unselected cell's background is clear — without this,
+                            // clicks between the day number and lunar day (or anywhere
+                            // else in the cell) do nothing on macOS.
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Color.clear
+                            .frame(minHeight: 44)
                     }
-                    .buttonStyle(.plain)
-                } else {
-                    Color.clear
-                        .frame(minHeight: 44)
+                }
+                .overlay(alignment: .top) {
+                    // One rule above each row but the first and any empty last one.
+                    if theme.pageStyle == .almanac, index >= 7, index / 7 * 7 < usedCells {
+                        theme.ruleColor
+                            .frame(height: 0.75)
+                            .padding(.horizontal, -theme.columnSpacing / 2)
+                            .offset(y: -theme.rowSpacing / 2)
+                            .accessibilityHidden(true)
+                    }
                 }
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, theme.pageStyle == .almanac ? 6 : nil)
     }
 }
 
