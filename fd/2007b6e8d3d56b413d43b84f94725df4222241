@@ -1,0 +1,53 @@
+CLAUDE.md
+  s_a675b5ad0a33fe::t_e501aa5bb82ccc 18-21
+Package.swift
+  s_a675b5ad0a33fe::t_b4187e4cf6312a 34
+README.md
+  s_a675b5ad0a33fe::t_4b77beb5c3faa7 24,156,170-185
+Sources/ChineseTranditionalCalendarUI/Almanac/AlmanacPage.swift
+  s_a675b5ad0a33fe::t_2bd4aba8bee80c 1-277
+Sources/ChineseTranditionalCalendarUI/Almanac/AlmanacPalette.swift
+  s_a675b5ad0a33fe::t_91be0458ac68c6 1-53
+Sources/ChineseTranditionalCalendarUI/Components/DayCellView.swift
+  s_a675b5ad0a33fe::t_9c9fd99f1913f4 44-45,52,61-65,67,76-80,86-87,95,99,103
+Sources/ChineseTranditionalCalendarUI/Components/MonthHeaderView.swift
+  s_a675b5ad0a33fe::t_e59df16a9225f0 44,61
+Sources/ChineseTranditionalCalendarUI/Components/SolarTermBadge.swift
+  s_a675b5ad0a33fe::t_02a7e8a6e54d39 20
+Sources/ChineseTranditionalCalendarUI/Components/WeekdayHeaderView.swift
+  s_a675b5ad0a33fe::t_e1291fbc2438f8 44
+Sources/ChineseTranditionalCalendarUI/Models/CalendarMonth.swift
+  s_a675b5ad0a33fe::t_66083e88c1d759 88-89
+Sources/ChineseTranditionalCalendarUI/Shaders/Almanac.metal
+  s_a675b5ad0a33fe::t_3fb4062e1988aa 1-88
+Sources/ChineseTranditionalCalendarUI/Styling/CalendarTheme.swift
+  s_a675b5ad0a33fe::t_9a401b60dc424b 9-23,41-43,57-71,111-118,135-141,147,149-158,161,164-171,175-181
+Sources/ChineseTranditionalCalendarUI/Views/DayDetailView.swift
+  s_a675b5ad0a33fe::t_d2f724b084176d 21,34-39,72,101-138
+Sources/ChineseTranditionalCalendarUI/Views/MonthlyCalendarView.swift
+  s_a675b5ad0a33fe::t_bd2c60b7680541 38-46,48,50,79,84-85,89-119,124
+Sources/ChineseTranditionalCalendarUI/Views/WeekStripView.swift
+  s_a675b5ad0a33fe::t_5bf9591aed5829 41-42,92-93,103,108,110-114,116,122,140,142
+Sources/ChineseTranditionalCalendarUI/Views/YearlyOverviewView.swift
+  s_a675b5ad0a33fe::t_910e132f4d4942 73,86-87,102-108,142
+Tests/ChineseTranditionalCalendarUITests/AlmanacThemeTests.swift
+  s_a675b5ad0a33fe::t_99d57eccd5f3ba 1-47
+Tests/ChineseTranditionalCalendarUITests/SnapshotTests.swift
+  s_a675b5ad0a33fe::t_4fd2761369d055 59,122,129,161,170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fd2007b6e8d3d56b413d43b84f94725df4222241",
+  "prompts": {},
+  "sessions": {
+    "s_a675b5ad0a33fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c3bec4-ca1d-4324-b8f5-533aa4a368c0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
