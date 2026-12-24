@@ -33,8 +33,7 @@ public struct TwelveGodsView: View {
                     // God name
                     VStack(alignment: language.isChinese ? .center : .leading, spacing: 4) {
                         Text(god.localizedName(in: language))
-                            .font(.title2)
-                            .fontWeight(.bold)
+                            .almanacDisplay(.title2, weight: .bold)
                         Text(language.prose(god.xiongjiL))
                             .font(.caption)
                             .foregroundStyle(auspiciousColor(for: god))

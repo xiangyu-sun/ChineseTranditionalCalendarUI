@@ -22,8 +22,7 @@ public struct JieqiDetailView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text(jieqi.localizedName(in: language))
-                        .font(.title3)
-                        .fontWeight(.bold)
+                        .almanacDisplay(.title3, weight: .bold)
 
                     Spacer()
 

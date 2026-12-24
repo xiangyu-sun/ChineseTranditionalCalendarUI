@@ -268,6 +268,88 @@ struct AlmanacPageTurner<Page: Equatable, Content: View>: View {
     }
 }
 
+// MARK: - Brush ink
+
+/// Draws display text as brush ink on the almanac's paper: uneven edges, and dry
+/// streaks (飛白) along the strokes. Nothing in the plain style.
+private struct AlmanacInk: ViewModifier {
+    /// The text's size in points. The marks scale with it, and with Dynamic Type.
+    @ScaledMetric private var fontSize: CGFloat
+    @Environment(\.calendarTheme) private var theme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    init(fontSize: CGFloat, relativeTo textStyle: Font.TextStyle) {
+        _fontSize = ScaledMetric(wrappedValue: fontSize, relativeTo: textStyle)
+    }
+
+    func body(content: Content) -> some View {
+        #if os(watchOS)
+        content
+        #else
+        // Streaks cost contrast, so they go when more of it is asked for.
+        if theme.pageStyle == .almanac, contrast == .standard {
+            // Capped: on the day numeral, marks that kept growing look like damage.
+            let grain = min(max(fontSize * 0.045, 0.5), 2)
+            // Streaks as fine as the strokes hurt legibility, so small text stays wetter.
+            let dryness = min(max((fontSize - 14) / 40, 0.15), 1)
+            content.layerEffect(
+                ShaderLibrary.bundle(.module).almanacBrushInk(
+                    .float(grain), .float(dryness), .float(1)),
+                maxSampleOffset: CGSize(width: grain * 6, height: grain * 6))
+        } else {
+            content
+        }
+        #endif
+    }
+}
+
+/// The font of a display line and, in the almanac style, its ink. See
+/// `almanacDisplay(_:weight:)`.
+private struct AlmanacDisplay: ViewModifier {
+    let textStyle: Font.TextStyle
+    let weight: Font.Weight
+    let design: Font.Design?
+    @Environment(\.calendarTheme) private var theme
+    @Environment(\.calendarLanguage) private var language
+
+    func body(content: Content) -> some View {
+        #if os(watchOS)
+        content.font(systemFont)
+        #else
+        if theme.pageStyle == .almanac {
+            content
+                .font(calligraphy ?? systemFont)
+                .almanacInk(fontSize: defaultSize, relativeTo: textStyle)
+                .task(id: language) { AlmanacCalligraphy.shared.request(for: language) }
+        } else {
+            content.font(systemFont)
+        }
+        #endif
+    }
+
+    private var systemFont: Font {
+        .system(textStyle, design: design).weight(weight)
+    }
+
+    #if !os(watchOS)
+    /// Weibei looks small for its point size, so it is set a little larger.
+    private var calligraphy: Font? {
+        AlmanacCalligraphy.shared.fontName(for: language).map {
+            .custom($0, size: defaultSize * 1.2, relativeTo: textStyle)
+        }
+    }
+
+    /// The text style's size at the default Dynamic Type setting.
+    private var defaultSize: CGFloat {
+        #if os(macOS)
+        textStyle == .title2 ? 17 : 15
+        #else
+        textStyle == .title2 ? 22 : 20
+        #endif
+    }
+    #endif
+}
+
 // MARK: - View helpers
 
 extension View {
@@ -279,5 +361,20 @@ extension View {
     /// Prints the almanac's double rule around the page; nothing otherwise.
     func almanacFramed(margin: CGFloat = 0) -> some View {
         modifier(AlmanacFramed(margin: margin))
+    }
+
+    /// Prints display text in brush ink in the almanac style; nothing otherwise.
+    /// `fontSize` is the font's size at the default Dynamic Type setting. Leave
+    /// captions and running text alone: streaks make them hard to read.
+    func almanacInk(fontSize: CGFloat, relativeTo textStyle: Font.TextStyle) -> some View {
+        modifier(AlmanacInk(fontSize: fontSize, relativeTo: textStyle))
+    }
+
+    /// Sets the font of a short display line (`.title2` or `.title3`). The almanac
+    /// style draws it in brush ink, and Chinese in Weibei once that is available.
+    func almanacDisplay(
+        _ textStyle: Font.TextStyle, weight: Font.Weight, design: Font.Design? = nil
+    ) -> some View {
+        modifier(AlmanacDisplay(textStyle: textStyle, weight: weight, design: design))
     }
 }

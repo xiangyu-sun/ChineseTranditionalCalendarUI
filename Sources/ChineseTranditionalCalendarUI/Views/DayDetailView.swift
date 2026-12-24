@@ -116,11 +116,11 @@ public struct DayDetailView: View {
                 .foregroundStyle(theme.dayColor(isWeekend: calendarDate.isWeekend))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .almanacInk(fontSize: 132, relativeTo: .largeTitle)
                 .padding(.vertical, -numeralSize * 0.08)
 
             Text(calendarDate.chineseYearMonthDate(in: language))
-                .font(.title3.weight(.bold))
-                .fontDesign(.serif)
+                .almanacDisplay(.title3, weight: .bold, design: .serif)
                 .foregroundStyle(theme.dayColor(isWeekend: calendarDate.isWeekend))
                 .multilineTextAlignment(.center)
 
@@ -148,8 +148,7 @@ public struct DayDetailView: View {
             HStack(spacing: 12) {
                 VStack(spacing: 4) {
                     Text(language.string("%1$@時", shichen.dizhi.localizedName(in: language)))
-                        .font(.title3)
-                        .fontWeight(.bold)
+                        .almanacDisplay(.title3, weight: .bold)
                     Text(language.prose(shichen.dizhi.aliasName))
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)

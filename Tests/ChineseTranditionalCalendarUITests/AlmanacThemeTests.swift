@@ -32,6 +32,16 @@ struct AlmanacThemeTests {
         }
     }
 
+    #if !os(watchOS)
+    @Test("Each Chinese script has its own Weibei, and other languages none")
+    func calligraphyFaces() {
+        #expect(AlmanacCalligraphy.postScriptName(for: .zhHans) == "WeibeiSC-Bold")
+        #expect(AlmanacCalligraphy.postScriptName(for: .zhHant) == "WeibeiTC-Bold")
+        #expect(AlmanacCalligraphy.postScriptName(for: .en) == nil)
+        #expect(AlmanacCalligraphy.postScriptName(for: .es) == nil)
+    }
+    #endif
+
     private func contrastRatio(_ a: UInt32, _ b: UInt32) -> Double {
         let (x, y) = (luminance(a), luminance(b))
         return (max(x, y) + 0.05) / (min(x, y) + 0.05)

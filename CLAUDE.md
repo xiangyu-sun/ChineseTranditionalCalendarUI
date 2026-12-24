@@ -17,6 +17,8 @@ xcodebuild test -scheme ChineseTranditionalCalendarUI -destination 'platform=iOS
 - `MonthlyCalendarView` and `WeekStripView` share one `MonthlyCalendarViewModel`, so a change to it affects both.
 - `CalendarTheme.pageStyle` switches the drawing (`.plain` or `.almanac`); `.plain` must stay pixel-identical. Almanac inks live in
   `Almanac/AlmanacPalette.swift`, and a test holds every text pair to WCAG AA.
+- Display lines use `almanacDisplay(_:weight:)`: brush ink, and Weibei SC/TC in Chinese. Never bundle Weibei (Apple's licence, TN3214); the
+  system downloads it at run time, in apps only. Captions and prose stay plain. Snapshots draw neither the ink nor Weibei, so look at the app.
 - Put `.compositingGroup()` before a `layerEffect` on a grid, or the shader runs on every cell apart.
 - A `[[ stitchable ]]` function can't call another one: it builds, then draws nothing at run time ("unresolved visible function reference"). Share code through a `static` helper.
 - Snapshot tests need names that are unique in the file: suites share one image per function name.
