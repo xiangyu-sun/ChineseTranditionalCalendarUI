@@ -181,8 +181,8 @@ private struct AlmanacTear: ViewModifier, @preconcurrency Animatable {
         content.compositingGroup().visualEffect { [progress, paper] view, proxy in
             view.layerEffect(
                 ShaderLibrary.bundle(.module).almanacTear(
-                    .float2(proxy.size), .float(progress), .float(34), .color(paper)),
-                maxSampleOffset: CGSize(width: 0, height: proxy.size.height))
+                    .float2(proxy.size), .float(progress), .color(paper)),
+                maxSampleOffset: proxy.size)
         }
         #endif
     }
@@ -208,6 +208,8 @@ struct AlmanacPageTurner<Page: Equatable, Content: View>: View {
     var body: some View {
         ZStack(alignment: .top) {
             content(turn?.resting ?? page)
+                // Only the page on top moves; this one is simply there.
+                .animation(nil, value: page)
             if let turn {
                 MovingPage(isForward: turn.isForward, fades: reduceMotion) {
                     content(turn.moving)
@@ -252,7 +254,11 @@ struct AlmanacPageTurner<Page: Equatable, Content: View>: View {
                 }
             }
             .onAppear {
-                withAnimation(fades ? .linear(duration: 0.2) : .easeInOut(duration: 0.42)) {
+                // A page leaves quickly, and settles gently when it is laid back.
+                let tear = isForward
+                    ? Animation.timingCurve(0.35, 0, 0.6, 0.9, duration: 0.55)
+                    : .timingCurve(0.3, 0.1, 0.2, 1, duration: 0.6)
+                withAnimation(fades ? .linear(duration: 0.2) : tear) {
                     progress = isForward ? 1 : 0
                 } completion: {
                     onEnd()

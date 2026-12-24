@@ -18,6 +18,7 @@ xcodebuild test -scheme ChineseTranditionalCalendarUI -destination 'platform=iOS
 - `CalendarTheme.pageStyle` switches the drawing (`.plain` or `.almanac`); `.plain` must stay pixel-identical. Almanac inks live in
   `Almanac/AlmanacPalette.swift`, and a test holds every text pair to WCAG AA.
 - Put `.compositingGroup()` before a `layerEffect` on a grid, or the shader runs on every cell apart.
+- A `[[ stitchable ]]` function can't call another one: it builds, then draws nothing at run time ("unresolved visible function reference"). Share code through a `static` helper.
 - Snapshot tests need names that are unique in the file: suites share one image per function name.
 - Tests use Swift Testing, not XCTest.
 - Snapshot tests run on an iOS simulator only. A missing baseline is recorded on the first run, so that run proves nothing: look at the

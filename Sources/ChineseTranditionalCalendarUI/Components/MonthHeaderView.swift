@@ -44,6 +44,9 @@ public struct MonthHeaderView: View {
                         .foregroundStyle(theme.pageStyle == .almanac ? theme.headerTextColor : theme.secondaryTextColor)
                 }
             }
+            // The almanac's page turn is the transition; two titles fading
+            // through each other on the band only blur it.
+            .contentTransition(theme.pageStyle == .almanac ? .identity : .interpolate)
             .accessibilityElement(children: .combine)
 
             Spacer()
