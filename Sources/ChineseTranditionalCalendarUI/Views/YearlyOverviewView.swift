@@ -117,9 +117,7 @@ public struct YearlyOverviewView: View {
         LazyVGrid(columns: columns, spacing: 1) {
             // Leading spaces
             ForEach(0..<month.leadingSpaces, id: \.self) { _ in
-                Text("")
-                    .font(.system(size: miniCellFontSize))
-                    .frame(maxWidth: .infinity, minHeight: 10)
+                blankMiniCell
             }
 
             // Days
@@ -129,7 +127,20 @@ public struct YearlyOverviewView: View {
                     .foregroundStyle(miniDayColor(calDate))
                     .frame(maxWidth: .infinity, minHeight: 10)
             }
+
+            // Trailing spaces: always six rows, so every month is the same size
+            ForEach((month.leadingSpaces + month.numberOfDays)..<42, id: \.self) { _ in
+                blankMiniCell
+            }
         }
+    }
+
+    /// An empty cell as tall as a day number, at any text size.
+    private var blankMiniCell: some View {
+        Text(verbatim: "0")
+            .font(.system(size: miniCellFontSize))
+            .frame(maxWidth: .infinity, minHeight: 10)
+            .hidden()
     }
 
     private func miniDayColor(_ calDate: CalendarDate) -> Color {

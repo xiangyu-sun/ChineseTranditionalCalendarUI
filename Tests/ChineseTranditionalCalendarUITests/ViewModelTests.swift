@@ -177,6 +177,16 @@ struct YearlyCalendarViewModelTests {
         }
     }
 
+    @Test("weeks start on the configuration's first weekday, not the calendar's", arguments: [1, 2])
+    func monthsFollowFirstWeekday(firstWeekday: Int) {
+        var cal = Calendar(identifier: .gregorian)
+        cal.firstWeekday = 3 - firstWeekday
+        let configuration = CalendarConfiguration(firstWeekday: firstWeekday)
+        let vm = YearlyCalendarViewModel(year: 2026, calendar: cal, configuration: configuration)
+        // 1 January 2026 is a Thursday.
+        #expect(vm.months[0].leadingSpaces == (firstWeekday == 1 ? 4 : 3))
+    }
+
     @Test("goToNextYear increments year")
     func goToNextYear() {
         let vm = YearlyCalendarViewModel(year: 2026)

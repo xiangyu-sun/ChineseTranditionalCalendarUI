@@ -14,9 +14,12 @@ public final class YearlyCalendarViewModel {
     /// Configuration controlling display.
     public var configuration: CalendarConfiguration
 
-    /// All 12 months of the year.
+    /// All 12 months of the year. Weeks start on the configuration's
+    /// `firstWeekday`, as in `MonthlyCalendarViewModel`.
     public var months: [CalendarMonth] {
-        (1...12).map { CalendarMonth(year: year, month: $0, calendar: calendar) }
+        var cal = calendar
+        cal.firstWeekday = configuration.firstWeekday
+        return (1...12).map { CalendarMonth(year: year, month: $0, calendar: cal) }
     }
 
     public init(

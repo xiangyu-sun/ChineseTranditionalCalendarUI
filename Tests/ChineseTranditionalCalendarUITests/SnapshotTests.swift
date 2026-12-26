@@ -207,4 +207,22 @@ struct DayDetailViewSnapshots {
         )
     }
 }
+
+// MARK: - YearlyOverviewView
+
+@Suite("YearlyOverviewView Snapshots", .snapshots(record: .missing))
+@MainActor
+struct YearlyOverviewViewSnapshots {
+
+    /// 2015 has months of four (February), five and six (May, August) weeks,
+    /// which must all be drawn at the same size.
+    @Test func year_equalMonthSizes() {
+        let cal = Calendar(identifier: .gregorian)
+        assertSnapshot(
+            of: YearlyOverviewView(viewModel: YearlyCalendarViewModel(year: 2015, calendar: cal))
+                .environment(\.locale, Locale(identifier: "en_US")),
+            as: .image(layout: .fixed(width: 390, height: 620))
+        )
+    }
+}
 #endif
