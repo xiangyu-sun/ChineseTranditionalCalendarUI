@@ -81,7 +81,7 @@ ScrollView {
 
 ### DayDetailView
 
-Full almanac detail for a single date — Four Pillars, Twelve Gods with auspicious/inauspicious activities, solar term health tips & seasonal foods, moon phase, Lunar Mansion, and Shichen.
+Full almanac detail for a single date — Four Pillars, Twelve Gods with auspicious/inauspicious activities, solar term health tips & seasonal foods, moon phase, Lunar Mansion, and, for today, the current Shichen and hour pillar.
 
 ```swift
 DayDetailView(calendarDate: CalendarDate(date: .now))

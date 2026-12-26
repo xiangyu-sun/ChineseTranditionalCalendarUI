@@ -174,21 +174,29 @@ struct SpanishTextTests {
         #expect(calendar.veryShortWeekdaySymbols(in: .en, locale: usEnglish) == calendar.veryShortWeekdaySymbols)
     }
 
-    @Test("Double-hour ranges are formatted in Spanish")
+    @Test("Double-hour ranges are two times, without a date")
     func hourRange() {
         let spain = Locale(identifier: "es_ES")
         #expect(Dizhi.zi.hourRangeText(in: .es, locale: spain, calendar: Self.gregorian) == "23:00 – 1:00")
         #expect(Dizhi.wu.hourRangeText(in: .es, locale: spain, calendar: Self.gregorian) == "11:00 – 13:00")
         #expect(Dizhi.hai.hourRangeText(in: .es, locale: spain, calendar: Self.gregorian) == "21:00 – 23:00")
-        #expect(Dizhi.zi.hourRangeText(in: .en, locale: spain) == Dizhi.zi.formattedHourRange)
+        let britain = Locale(identifier: "en_GB")  // 24-hour clock
+        for language in [DisplayLanguage.en, .zhHant, .zhHans] {
+            #expect(Dizhi.zi.hourRangeText(in: language, locale: britain, calendar: Self.gregorian) == "23:00 – 1:00")
+        }
     }
 
     @Test("The pillars' spoken summary separates words outside Chinese")
     func pillarsAccessibility() {
         let date = day(2023, 3, 22)
-        #expect(FourPillarsView.accessibilityText(for: date, in: .es).hasPrefix("Cuatro Pilares: Año Guǐmǎo, Mes "))
-        #expect(FourPillarsView.accessibilityText(for: date, in: .en).hasPrefix("Four Pillars: Year Guǐmǎo, Month "))
-        #expect(FourPillarsView.accessibilityText(for: date, in: .zhHant).hasPrefix("四柱: 年癸卯, 月"))
+        let hour = Ganzhi(.jia, .zi)
+        #expect(FourPillarsView.accessibilityText(for: date, shiZhu: hour, in: .es).hasPrefix("Cuatro Pilares: Año Guǐmǎo, Mes "))
+        #expect(FourPillarsView.accessibilityText(for: date, shiZhu: hour, in: .en).hasPrefix("Four Pillars: Year Guǐmǎo, Month "))
+        #expect(FourPillarsView.accessibilityText(for: date, shiZhu: hour, in: .zhHant).hasPrefix("四柱: 年癸卯, 月"))
+        #expect(FourPillarsView.accessibilityText(for: date, shiZhu: hour, in: .zhHant).hasSuffix("時甲子"))
+        let noHour = FourPillarsView.accessibilityText(for: date, shiZhu: nil, in: .zhHant)
+        #expect(noHour.hasPrefix("三柱: 年癸卯, 月"))
+        #expect(!noHour.contains("時"))
     }
 }
 

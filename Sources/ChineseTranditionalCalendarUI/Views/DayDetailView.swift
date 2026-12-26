@@ -62,9 +62,15 @@ public struct DayDetailView: View {
                     LunarMansionView(calendarDate: calendarDate)
                 }
 
-                if configuration.showShichen, let shichen = calendarDate.shichen {
-                    Divider()
-                    shichenSection(shichen)
+                if configuration.showShichen {
+                    TimelineView(.everyMinute) { context in
+                        if let shichen = calendarDate.shichen(at: context.date) {
+                            VStack(alignment: .leading, spacing: 16) {
+                                Divider()
+                                shichenSection(shichen)
+                            }
+                        }
+                    }
                 }
             }
             .padding()

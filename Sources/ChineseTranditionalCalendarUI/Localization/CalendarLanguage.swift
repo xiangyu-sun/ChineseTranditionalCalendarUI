@@ -140,14 +140,13 @@ extension Calendar {
 
 extension Dizhi {
 
-    /// The clock range of this double hour. Spanish is formatted here, as two
-    /// times, because the library formats in the device locale only.
+    /// The clock range of this double hour, as two times. The library's
+    /// `formattedHourRange` isn't used because it adds today's date.
     func hourRangeText(in language: DisplayLanguage, locale: Locale, calendar: Calendar = .current) -> String? {
-        guard language == .es else { return formattedHourRange }
         // 子時 (raw value 1) starts at 23:00, each later branch two hours on.
         let startHour = (rawValue * 2 + 21) % 24
         guard let start = calendar.date(bySettingHour: startHour, minute: 0, second: 0, of: .now),
-              let end = calendar.date(byAdding: .hour, value: 2, to: start)
+              let end = calendar.date(bySettingHour: (startHour + 2) % 24, minute: 0, second: 0, of: .now)
         else { return nil }
         let style = Date.FormatStyle(
             date: .omitted,

@@ -21,6 +21,8 @@ xcodebuild test -scheme ChineseTranditionalCalendarUI -destination 'platform=iOS
   system downloads it at run time, in apps only. Captions and prose stay plain. Snapshots draw neither the ink nor Weibei, so look at the app.
 - The ink is `InkEffects`' `.inscription(.brush, fontSize:)`, shared with TianganDizhi: change it there. `Almanac.metal` holds only the
   paper, the seal and the page tear.
+- Only today has an hour: `CalendarDate.shiZhu` and `shichen` are nil on any other day. A widget that isn't redrawn every two hours passes
+  `FourPillarsView(calendarDate:showsHour: false)`.
 - Put `.compositingGroup()` before a `layerEffect` on a grid, or the shader runs on every cell apart.
 - A `[[ stitchable ]]` function can't call another one: it builds, then draws nothing at run time ("unresolved visible function reference"). Share code through a `static` helper.
 - Snapshot tests need names that are unique in the file: suites share one image per function name.

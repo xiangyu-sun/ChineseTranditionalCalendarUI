@@ -1,4 +1,5 @@
 import Testing
+import ChineseAstrologyCalendar
 import Foundation
 @testable import ChineseTranditionalCalendarUI
 
@@ -33,6 +34,37 @@ struct CalendarDateTests {
         let calDate = CalendarDate(date: past)
         #expect(!calDate.isToday)
     }
+
+    @Test("The hour follows the time on its own day", arguments: [
+        (0, "壬子", "子"), (1, "癸丑", "丑"), (12, "戊午", "午"), (15, "庚申", "申"), (22, "癸亥", "亥"),
+    ])
+    func hourOnItsDay(hour: Int, pillar: String, branch: String) throws {
+        // 15 March 2026 is 戊子, so 五鼠遁 starts its hours at 壬子.
+        let calendar = Self.shanghai
+        let time = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 15, hour: hour, minute: 30)))
+        let day = CalendarDate(date: time, calendar: calendar)
+        #expect(day.riZhu?.localizedName(in: .zhHant) == "戊子")
+        #expect(day.shiZhu(at: time)?.localizedName(in: .zhHant) == pillar)
+        #expect(day.shichen(at: time)?.dizhi.chineseCharacter == branch)
+        #expect(day.shichen(at: time)?.contains(time) == true)
+    }
+
+    @Test("Another day has no hour")
+    func noHourOnAnotherDay() throws {
+        let calendar = Self.shanghai
+        let time = try #require(calendar.date(from: DateComponents(year: 2026, month: 3, day: 15, hour: 0, minute: 30)))
+        let dayBefore = CalendarDate(date: time.addingTimeInterval(-3600), calendar: calendar)
+        #expect(dayBefore.shiZhu(at: time) == nil)
+        #expect(dayBefore.shichen(at: time) == nil)
+        #expect(dayBefore.shiZhu == nil)
+        #expect(dayBefore.shichen == nil)
+    }
+
+    private static let shanghai: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        return calendar
+    }()
 
     @Test("Lunar day is available for a valid date")
     func lunarDay() {

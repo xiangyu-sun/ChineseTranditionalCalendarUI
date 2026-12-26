@@ -109,8 +109,15 @@ public struct CalendarDate: Identifiable, Hashable, Sendable {
     /// Day pillar (日柱).
     public var riZhu: Ganzhi? { gregorianCalendar.dateComponents([.year, .month, .day], from: date).riZhu }
 
-    /// Hour pillar (時柱) — reflects current moment; shiZhu changes every two hours.
-    public var shiZhu: Ganzhi? { Date.now.dateComponentsFromCurrentCalendar.shiZhu }
+    /// The current hour pillar (時柱) when this date is today, otherwise nil:
+    /// a day has twelve of them, so a day alone has none.
+    public var shiZhu: Ganzhi? { shiZhu(at: .now) }
+
+    /// The hour pillar at `time`, or nil when `time` falls on another day.
+    public func shiZhu(at time: Date) -> Ganzhi? {
+        guard contains(time) else { return nil }
+        return gregorianCalendar.dateComponents([.year, .month, .day, .hour], from: time).shiZhu
+    }
 
     /// Zodiac animal for the year.
     public var zodiac: Zodiac? { chineseComponents.zodiac }
@@ -120,10 +127,18 @@ public struct CalendarDate: Identifiable, Hashable, Sendable {
 
     // MARK: - Shichen
 
-    /// The two-hour period (時辰) at the stored date.
-    public var shichen: Shichen? {
-        let hour = gregorianCalendar.component(.hour, from: date)
-        return Shichen(dizhi: Dizhi(hourOfDay: hour), date: date, timeZone: timeZone)
+    /// The current two-hour period (時辰) when this date is today, otherwise nil.
+    public var shichen: Shichen? { shichen(at: .now) }
+
+    /// The two-hour period at `time`, or nil when `time` falls on another day.
+    public func shichen(at time: Date) -> Shichen? {
+        guard contains(time) else { return nil }
+        let hour = gregorianCalendar.component(.hour, from: time)
+        return Shichen(dizhi: Dizhi(hourOfDay: hour), date: time, calendar: gregorianCalendar, timeZone: timeZone)
+    }
+
+    private func contains(_ time: Date) -> Bool {
+        gregorianCalendar.isDate(time, inSameDayAs: date)
     }
 
     // MARK: - Flags
