@@ -1,3 +1,4 @@
+import InkEffects
 import SwiftUI
 
 // MARK: - CalendarPageBackground
@@ -270,8 +271,8 @@ struct AlmanacPageTurner<Page: Equatable, Content: View>: View {
 
 // MARK: - Brush ink
 
-/// Draws display text as brush ink on the almanac's paper: uneven edges, and dry
-/// streaks (飛白) along the strokes. Nothing in the plain style.
+/// Draws display text as brush ink on the almanac's paper, with the shader that
+/// `InkEffects` shares between the apps. Nothing in the plain style or on watchOS.
 private struct AlmanacInk: ViewModifier {
     /// The text's size in points. The marks scale with it, and with Dynamic Type.
     @ScaledMetric private var fontSize: CGFloat
@@ -283,23 +284,9 @@ private struct AlmanacInk: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        #if os(watchOS)
-        content
-        #else
-        // Streaks cost contrast, so they go when more of it is asked for.
-        if theme.pageStyle == .almanac, contrast == .standard {
-            // Capped: on the day numeral, marks that kept growing look like damage.
-            let grain = min(max(fontSize * 0.045, 0.5), 2)
-            // Streaks as fine as the strokes hurt legibility, so small text stays wetter.
-            let dryness = min(max((fontSize - 14) / 40, 0.15), 1)
-            content.layerEffect(
-                ShaderLibrary.bundle(.module).almanacBrushInk(
-                    .float(grain), .float(dryness), .float(1)),
-                maxSampleOffset: CGSize(width: grain * 6, height: grain * 6))
-        } else {
-            content
-        }
-        #endif
+        // Dry marks cost contrast, so they go when more of it is asked for.
+        let isInked = theme.pageStyle == .almanac && contrast == .standard
+        content.inscription(isInked ? .brush : .plain, fontSize: fontSize)
     }
 }
 

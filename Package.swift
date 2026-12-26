@@ -18,6 +18,9 @@ let package = Package(
         ),
     ],
     dependencies: [
+        // Change to the URL before releasing a version: a package fetched by URL
+        // can't use a path.
+        .package(path: "../InkEffects"),
         .package(
             url: "https://github.com/xiangyu-sun/ChineseAstrologyCalendar.git",
             from: "4.4.0"
@@ -30,7 +33,7 @@ let package = Package(
     targets: [
         .target(
             name: "ChineseTranditionalCalendarUI",
-            dependencies: ["ChineseAstrologyCalendar"],
+            dependencies: ["ChineseAstrologyCalendar", "InkEffects"],
             resources: [.process("Resources/Localizable.xcstrings"), .process("Shaders")]
         ),
         .testTarget(
